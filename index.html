@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CCC181 2nd TechnoShow Competition</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background-image: url("PHOTOS/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:2.7rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.1rem;
+    opacity:0.9;
+}
+
+.dashboard{
+    max-width:1300px;
+    margin:auto;
+    padding:25px;
+}
+
+.announcement{    background:#fff;    padding:20px;    border-radius:12px;    border:1px solid #e5e7eb;    margin-bottom:20px;}
+.announcement h2{    font-size:1.3rem;    margin-bottom:8px;    color:#111827;}
+.announcement p{    color:#6b7280;    font-size:0.95rem;}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    padding:12px 20px;
+    border:none;
+    background:#dbeafe;
+    color:#1e3a8a;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+    background:#2563eb;
+    color:white;
+}
+
+.tab-content{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tab-content.active{
+    display:block;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+    text-align:left;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.award-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.award{
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.award h3{
+    color:#1d4ed8;
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#0f172a;
+    color:white;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2rem;
+    }
+}
+
+.event-card{
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(179, 141, 141, 0.3);
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:30px;
+    max-width:1500px;
+    margin:auto;
+}
+.event-card1{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    border:1px solid #e5e7eb;
+    border-radius:16px;
+    padding:30px;
+    max-width:1500px;
+    margin:auto;
+}
+
+.event-card h2{
+    font-size:1.8rem;
+    color:#eaebee;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#6b7280;
+    margin-bottom:25px;
+    font-size:0.95rem;
+}
+
+.event-details{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.event-card p{
+    font-size:0.95rem;
+    color:#c9cdd4;
+    margin:0;
+}
+.detail{
+    background:#f9fafb;
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+}
+
+.detail span{
+    font-size:1.5rem;
+    display:block;
+    margin-bottom:8px;
+}
+
+.detail p{
+    color:#374151;
+    font-size:0.95rem;
+}
+.guest-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:20px;
+    width:100%;
+}
+
+.guest-card{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+}
+
+.guest-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.guest-card h3{
+    font-size:1.1rem;
+    margin:6px 0;
+    color:#dde4f1;
+}
+
+.spec{
+    font-size:0.9rem;
+    color:#2563eb;
+    margin-bottom:8px;
+}
+
+.bio{
+    font-size:0.85rem;
+    color:#6b7280;
+}
+#scoreForm table{
+    width:100%;
+    margin-top:10px;
+}
+
+#scoreForm input{
+    width:80px;
+    padding:5px;
+}
+
+#loginBox{
+    text-align:center;
+    padding:20px;
+}
+.go-scoring{
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: white;
+    padding: 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: center;
+    width: 250px;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.go-scoring:hover{
+    transform: translateY(-5px);
+    opacity: 0.9;
+}
+
+.go-scoring h3{
+    margin-bottom: 5px;
+}
+
+.go-scoring p{
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Application Development and Emerging Technology 2nd TechnoShow</h1>
+    <p>Supervised by Asst. Prof. Phoebe Ruth Alithea B. Sudaria, MSc.</p>
+</header>
+
+<section class="dashboard">
+
+<div class="event-card">
+
+    <h3>Important Details</h3>
+
+
+
+<div class="event-card1">
+    <p>
+       •Date: December 12, 2026 <br> •Time: 9:00 AM – 5:00 PM <br> •Venue: ICT 3C and ICT3D
+    </p>
+</div>
+<br>
+<center>
+<h2>Guest Panelist</h2>
+<p class="subtitle">Meet the invited experts for the BCA122 Project Presentation</p>
+</center>
+<div class="guest-container">
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge3.jpg" alt="Guest 1">
+        <h3>Mr. Justine M. Partos</h3>
+        <p class="spec">Information Systems & Web-based Developer</p>
+        <p class="bio">Researcher and Educator in Northern Bukidnon State College, expert in intelligent systems and data-driven applications.</p>
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge4.jfif" alt="Guest 2">
+        <h3>Mr. Jofel Batutay</h3>
+        <p class="spec">Internet of Things, Network Systems and Robotics</p>
+        <p class="bio">Focused on scalable software design and agile development methodologies in academic and industry settings.</p>
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/judge1.jpg" alt="Guest 3">
+        <h3>Mr. Neil Tubio</h3>
+        <p class="spec">Internet of Things, Robotics and Embedded Systems</p>
+        <p class="bio">Researcher in machine learning and AI applications for real-world problem solving and automation.</p>
+    </div>
+
+    <div class="guest-card">
+        <img src="PHOTOS/Judge2.jpg" alt="Guest 4">
+        <h3>Mr. Sammford Cabaluna</h3>
+        <p class="spec">Embedded Systems</p>
+        <p class="bio">Specialist in hardware-software integration and microcontroller-based system design for IoT solutions.</p>
+    </div>
+
+</div>
+
+
+</div>
+<center><div class="go-scoring">
+    <h3>Panel Scoring System</h3>
+    <a href="scorepage.html"> Go to Scoring Page</a>
+</div></center>
+<br>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('rubrics')">Rubrics</button>
+        <button class="tab-btn" onclick="openTab('matrix')">Presentation Matrix</button>
+        <button class="tab-btn" onclick="openTab('schedule')">Schedule Matrix</button>
+        <button class="tab-btn" onclick="openTab('awards')">Awards</button>
+        <button class="tab-btn" onclick="openTab('loginBox')">scoreForm</button>
+    </div>
+
+    <!-- RUBRICS -->
+    <div id="rubrics" class="tab-content active">
+        <h2>Presentation Rubrics</h2>
+
+        <table>
+            <tr>
+                <th>Criteria</th>
+                <th>Weight</th>
+            </tr>
+
+            <tr>
+                <td>SYSTEM DEMONSTRATION</td>
+                <td>50%</td>
+            </tr>
+
+            <tr>
+                <td>Delivery & Communication</td>
+                <td>30%</td>
+            </tr>
+
+            <tr>
+                <td>Question and Answer Defense</td>
+                <td>20%</td>
+            </tr>
+
+        </table>
+    </div>
+
+    
+<!-- PRESENTATION MATRIX -->
+<div id="matrix" class="tab-content">
+
+    <h2>Track 1 – Web-Based Applications, Information Systems, and Digital Solutions</h2>
+    <p>Projects focused primarily on web-based platforms, information management, and digital services.</p>
+
+    <table>
+        <tr>
+            <th>No.</th>
+            <th>Project Title</th>
+            <th>Team Members</th>
+            <th>Project Summary</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>CivicCare: A Web-Based Healthcare Facility Locator, Medicine Availability and Pharmacy Mapping, and Emergency Hotline Management System for Iligan City</td>
+            <td>Cayanong, Luela Mae D.; Enad, Cydee S.; Jadman, Love Mari T.; Tupac, Denisse Mariel H.</td>
+            <td><a href="#" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>GRADI: A Web-Based GWA Simulator and Academic Standing Tracker</td>
+            <td>Labor, Kerby; Gallarde, Christine; Canete, William; Cañete, Aimee Blanche</td>
+            <td><a href="https://drive.google.com/file/d/12V8E-J3JRf680lZTJPEXoZXoZ2JXiIfe/view?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>CRAFT: Collaborative Responsibility and Assignment Follow-up Tool; A Web-Based Workspace for Managing Team Tasks and Deliverable Tracker for Student Group Contribution</td>
+            <td>Antonio, Rebecca Lyn R.; Macasero, Princess Nashema M.; Quitoriano, Vincent Adrian O.</td>
+            <td><a href="https://drive.google.com/drive/folders/1URDOQl14sDWCw1TLSZRDzIyCl6d_JbNH?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>DocDrop: An Automated Document Printing Management and Real-Time Pickup Tracking Portal for MSU-IIT</td>
+            <td>Libre, Mark Louie; Senes, Arjeck; Busa, Khris Mykhiel</td>
+            <td><a href="https://drive.google.com/drive/folders/1tvmILos7apWphjScoefNbiQ5uIwTVuB0" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>LAV Campus: A Web-Based Peer Tutoring and Scheduling Management System for MSU-IIT Learning Assistance Volunteers</td>
+            <td>Obnimaga, Vinz; Cobrado, Ulrike; Zapatos, Ethan; Nunez, Frenz</td>
+            <td><a href="https://drive.google.com/file/d/1nKCwo2WyWdS81JsMJ6dOvUuqedLZU3aN/view?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>6</td>
+            <td>IIT-Stay: A Geospatial Boarding House Finder and Lifestyle-Based Roommate Matching Web Application for MSU-IIT Students</td>
+            <td>Klyn Samson; Ambor, Mohammad Farhan; Anggot, Melvin Ralph; Chavez, Belle</td>
+            <td><a href="https://drive.google.com/file/d/1SJu-khs-pDs4lkGIGl0XOc0EQsbXEMyc/view?usp=drivesdk" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>7</td>
+            <td>LARADESK: A Laravel-Based Freelance Project, Invoice, and Payment Tracking System</td>
+            <td>Dipantar, Jhanaloden; Quintana, Kent Paolo</td>
+            <td><a href="https://docs.google.com/document/d/127T-oRUXQPvdC6b-TJ-BE1O2gVBn16vr/edit?usp=drive_link" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>8</td>
+            <td>TULTOL: An Open-Access Geospatial Lodging and Boarding House Directory for Iligan City</td>
+            <td>Buale, Aiza Kate D.; Casas, Abigil Queen C.</td>
+            <td><a href="https://docs.google.com/document/d/1iRPVuosxPtTJpdZp28KE2C3E4T-zv7Ds/edit?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>9</td>
+            <td>FoundIIT: A Lost and Found Information Management System for School Item Recovery and Tracking</td>
+            <td>Hayahay, Ivan Lindel A.; Estores, Princess Dianne Y.; Guinoo, Candice S.</td>
+            <td><a href="https://docs.google.com/document/d/1t9MXRbKzNnexJxrQpTin-LaA-LkMLqxNylfNDGFoyr0/edit?tab=t.0" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>10</td>
+            <td>BUDGETBITE: Development of a Web-Based Budget-Aware Food Combination Recommender and Price Comparison System for Students and Staff</td>
+            <td>Lomo, Marie June; Pansoy, Kate Alexia; Taer, Karle Kevin</td>
+            <td><a href="https://drive.google.com/file/d/1Xv6vO0XqU1izkhTlcbP1H-XByHsaUv5d/view?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>11</td>
+            <td>CampusCal: Campus Event and Room Change Bulletin</td>
+            <td>Mendoza, Emmery Kelsey; Mejos, Guido Manfred; Viliganilao</td>
+            <td><a href="https://drive.google.com/file/d/1KCVPnPKFeD_1JElbYiLldR3_F8BFEd_3/view?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+    </table>
+
+
+    <h2>Track 2 – Artificial Intelligence, IoT, Smart Systems, and Emerging Technologies</h2>
+    <p>Projects involving intelligent systems, connected devices, monitoring, automation, and applied technologies.</p>
+
+    <table>
+        <tr>
+            <th>No.</th>
+            <th>Project Title</th>
+            <th>Team Members</th>
+            <th>Project Summary</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Gabay-Kamay: A Camera-Based Word-Level Filipino Sign Language Communication Assistant for Clinical Triage</td>
+            <td>Castor, Rhea Leen P.; Cuajotor, Jeff Gabriel M.; Daling, Meg Raziel A.</td>
+            <td><a href="https://drive.google.com/drive/folders/1jgCiQanMzyOfXs1zsLeFG6SKDlzPNQmO?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Development of a Real-Time Carbon Dioxide Monitoring System Integrated with a Zeolite-Based Adsorption Bed: A Pilot Study</td>
+            <td>Concepcion, Khara Myka; Remo, Karl Vincent; Mendoza, Cassandra Khan</td>
+            <td><a href="https://docs.google.com/document/d/1dVgFtJ0bVe3dXy9COu-Oaj2qssMx0QB94WX-b_OUMWE/edit?tab=t.0" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Development of a Web-Based Smart Rice Irrigation Decision Support System Using Alternate Wetting and Drying (AWD) Water-Level Monitoring</td>
+            <td>Catipay, Shiela May M.; Oleveros, Glory Zhel; Villareal, Kevin</td>
+            <td><a href="#" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>FeedSense: Smart Automatic Fish Feeding System with Integrated Pond Monitoring for Small-Scale Fishponds</td>
+            <td>Alawi, Rabbah; Neri, Kent Jesser; Redelosa, JC Ree; Reyuan, Alwyn Jade</td>
+            <td><a href="#" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>MotoSense: A False-Alarm-Resilient Embedded IoT System for Covert Motorcycle Anti-Theft Alerting</td>
+            <td>Casim, Gazawe, Cadiz, Michael</td>
+            <td><a href="https://docs.google.com/document/d/1BLNWZkYUut2-3Z2vZ2MnKIRG4tpi-5WGhnq4g8PwIfY/edit?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>6</td>
+            <td>Jeeptify: Smart, Verified Real-Time Jeepney Tracking for Iligan City</td>
+            <td>Canayan, Shyane Novelle R.; Acompanado, Miche Louie; Ursais, Andrie</td>
+            <td><a href="https://drive.google.com/file/d/1w46oSyLVjdN4zoBC9cBHDiXbxICbPpeb/view" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>7</td>
+            <td>CampusCycle: An Embedded IoT System for Real-Time Bicycle Parking and Safety Monitoring</td>
+            <td>Chan, Carl Hovan B.; Gabinete, Kurt Nathan L.; Rabago, Sean Marie G.</td>
+            <td><a href="https://drive.google.com/drive/folders/1g0PjbAABjz3N7uHv7dEGHfMk6-x8Z1KW?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>8</td>
+            <td>KuryenteWatch: Electricity Cost Forecasting and Shared-Cost Allocation for Student Rentals in Iligan City with ESP32-Based Device Monitoring</td>
+            <td>Bermudo, Ma. Regine; Paraguya, Yestin John; Restauro, Kenneth</td>
+            <td><a href="https://docs.google.com/document/d/1oiVvSYnDYp-gCvYoUwFCqb85wA4hCb_1/edit?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>9</td>
+            <td>AERIS: Development and Performance Evaluation of an Adaptive Smart Handheld Fan with Location-Based Environmental Monitoring</td>
+            <td>Arias, Bert Alde; Dagondon, Neukemlen; Martin, Ariane</td>
+            <td><a href="#" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>10</td>
+            <td>DEVELOPMENT AND PERFORMANCE EVALUATION OF AN ADAPTIVE SMART HANDHELD FAN WITH LOCATION-BASED ENVIRONMENTAL</td>
+            <td>Arias, Bert Alde; Martin, Ariane; Ycong, Jefenlie</td>
+            <td><a href="#" target="_blank">🔗</a></td>
+        </tr>
+
+        <tr>
+            <td>11</td>
+            <td>MotoSense: Embedded IoT System for Motorcycle Anti-Theft Alarm</td>
+            <td>Cadiz, Michael; Casim, Gazawe; Dayao, Christian April</td>
+            <td><a href="https://docs.google.com/document/d/1BLNWZkYUut2-3Z2vZ2MnKIRG4tpi-5WGhnq4g8PwIfY/edit?usp=sharing" target="_blank">🔗</a></td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+
+<!-- SCHEDULE -->
+<div id="schedule" class="tab-content">
+
+    <h2>Schedule Matrix</h2>
+
+
+    <!-- TRACK 1 -->
+    <h3>TRACK 1 – WEB-BASED APPLICATIONS, INFORMATION SYSTEMS, AND DIGITAL SOLUTIONS</h3>
+    <p><strong>Venue: Room 1</strong></p>
+
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Team</th>
+            <th>Project</th>
+        </tr>
+
+        <tr>
+            <td>9:00 AM - 9:30 AM</td>
+            <td>Team 1</td>
+            <td>CivicCare: A Web-Based Healthcare Facility Locator, Medicine Availability and Pharmacy Mapping, and Emergency Hotline Management System for Iligan City</td>
+        </tr>
+
+        <tr>
+            <td>9:30 AM - 10:00 AM</td>
+            <td>Team 2</td>
+            <td>GRADI: A Web-Based GWA Simulator and Academic Standing Tracker</td>
+        </tr>
+
+        <tr>
+            <td>10:00 AM - 10:30 AM</td>
+            <td>Team 3</td>
+            <td>CRAFT: Collaborative Responsibility and Assignment Follow-up Tool</td>
+        </tr>
+
+        <tr>
+            <td>10:30 AM - 11:00 AM</td>
+            <td>Team 4</td>
+            <td>DocDrop: An Automated Document Printing Management and Real-Time Pickup Tracking Portal for MSU-IIT</td>
+        </tr>
+
+        <tr>
+            <td>11:00 AM - 11:30 AM</td>
+            <td>Team 5</td>
+            <td>LAV Campus: A Web-Based Peer Tutoring and Scheduling Management System for MSU-IIT Learning Assistance Volunteers</td>
+        </tr>
+
+        <tr>
+            <td>11:30 AM - 12:00 NN</td>
+            <td>Team 6</td>
+            <td>IIT-Stay: A Geospatial Boarding House Finder and Lifestyle-Based Roommate Matching Web Application for MSU-IIT Students</td>
+        </tr>
+
+        <tr>
+            <td>12:00 NN - 1:00 PM</td>
+            <td colspan="2" align="center"><strong>LUNCH BREAK</strong></td>
+        </tr>
+
+        <tr>
+            <td>1:00 PM - 1:30 PM</td>
+            <td>Team 7</td>
+            <td>LARADESK: A Laravel-Based Freelance Project, Invoice, and Payment Tracking System</td>
+        </tr>
+
+        <tr>
+            <td>1:30 PM - 2:00 PM</td>
+            <td>Team 8</td>
+            <td>TULTOL: An Open-Access Geospatial Lodging and Boarding House Directory for Iligan City</td>
+        </tr>
+
+        <tr>
+            <td>2:00 PM - 2:30 PM</td>
+            <td>Team 9</td>
+            <td>FoundIIT: A Lost and Found Information Management System for School Item Recovery and Tracking</td>
+        </tr>
+
+        <tr>
+            <td>2:30 PM - 3:00 PM</td>
+            <td>Team 10</td>
+            <td>BUDGETBITE: Development of a Web-Based Budget-Aware Food Combination Recommender and Price Comparison System for Students and Staff</td>
+        </tr>
+
+        <tr>
+            <td>3:00 PM - 3:30 PM</td>
+            <td>Team 11</td>
+            <td>CampusCal: Campus Event and Room Change Bulletin</td>
+        </tr>
+    </table>
+
+
+    <!-- TRACK 2 -->
+    <h3>TRACK 2 – ARTIFICIAL INTELLIGENCE, IoT, SMART SYSTEMS, AND EMERGING TECHNOLOGIES</h3>
+    <p><strong>Venue: Room 2</strong></p>
+
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Team</th>
+            <th>Project</th>
+        </tr>
+
+        <tr>
+            <td>9:00 AM - 9:30 AM</td>
+            <td>Team 1</td>
+            <td>Gabay-Kamay: A Camera-Based Word-Level Filipino Sign Language Communication Assistant for Clinical Triage</td>
+        </tr>
+
+        <tr>
+            <td>9:30 AM - 10:00 AM</td>
+            <td>Team 2</td>
+            <td>Development of a Real-Time Carbon Dioxide Monitoring System Integrated with a Zeolite-Based Adsorption Bed: A Pilot Study</td>
+        </tr>
+
+        <tr>
+            <td>10:00 AM - 10:30 AM</td>
+            <td>Team 3</td>
+            <td>Development of a Web-Based Smart Rice Irrigation Decision Support System Using Alternate Wetting and Drying (AWD) Water-Level Monitoring</td>
+        </tr>
+
+        <tr>
+            <td>10:30 AM - 11:00 AM</td>
+            <td>Team 4</td>
+            <td>FeedSense: Smart Automatic Fish Feeding System with Integrated Pond Monitoring for Small-Scale Fishponds</td>
+        </tr>
+
+        <tr>
+            <td>11:00 AM - 11:30 AM</td>
+            <td>Team 5</td>
+            <td>MotoSense: A False-Alarm-Resilient Embedded IoT System for Covert Motorcycle Anti-Theft Alerting</td>
+        </tr>
+
+        <tr>
+            <td>11:30 AM - 12:00 NN</td>
+            <td>Team 6</td>
+            <td>Jeeptify: Smart, Verified Real-Time Jeepney Tracking for Iligan City</td>
+        </tr>
+
+        <tr>
+            <td>12:00 NN - 1:00 PM</td>
+            <td colspan="2" align="center"><strong>LUNCH BREAK</strong></td>
+        </tr>
+
+        <tr>
+            <td>1:00 PM - 1:30 PM</td>
+            <td>Team 7</td>
+            <td>CampusCycle: An Embedded IoT System for Real-Time Bicycle Parking and Safety Monitoring</td>
+        </tr>
+
+        <tr>
+            <td>1:30 PM - 2:00 PM</td>
+            <td>Team 8</td>
+            <td>KuryenteWatch: Electricity Cost Forecasting and Shared-Cost Allocation for Student Rentals in Iligan City with ESP32-Based Device Monitoring</td>
+        </tr>
+
+        <tr>
+            <td>2:00 PM - 2:30 PM</td>
+            <td>Team 9</td>
+            <td>AERIS: Development and Performance Evaluation of an Adaptive Smart Handheld Fan with Location-Based Environmental Monitoring</td>
+        </tr>
+
+        <tr>
+            <td>2:30 PM - 3:00 PM</td>
+            <td>Team 10</td>
+            <td>Development and Performance Evaluation of an Adaptive Smart Handheld Fan with Location-Based Environmental Monitoring</td>
+        </tr>
+
+        <tr>
+            <td>3:00 PM - 3:30 PM</td>
+            <td>Team 11</td>
+            <td>MotoSense: Embedded IoT System for Motorcycle Anti-Theft Alarm</td>
+        </tr>
+    </table>
+
+</div>
+
+
+    <!-- AWARDS -->
+    <div id="awards" class="tab-content">
+        <h2>Project Awards</h2>
+
+        <div class="award-box">
+
+            <div class="award">
+                <h3>🏅 Best System Demonstration</h3>
+                <p>Recognizes the project with the most original and creative implementation.</p>
+            </div>
+
+            <div class="award">
+                <h3>⚙️ Best Oral Presentation</h3>
+                <p>Awarded to the team with the most technically sound and functional project.</p>
+            </div>
+
+            <div class="award">
+                <h3>🎤Overall Champion</h3>
+                <p>Given to the presenter with exceptional communication and delivery skills.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="scoring" class="tab-content">
+
+    <h2>Panel Scoring System</h2>
+
+    <!-- Password Gate -->
+    <div id="loginBox">
+        <p>Enter Password to Access Scoring</p>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Enter</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <!-- Scoring Form -->
+    <div id="scoreForm" style="display:none;">
+
+        <table>
+            <tr>
+                <th>Criteria</th>
+                <th>Score (0–100)</th>
+            </tr>
+
+            <tr>
+                <td>Project Design (25%)</td>
+                <td><input type="number" id="design"></td>
+            </tr>
+
+            <tr>
+                <td>Research Organization (20%)</td>
+                <td><input type="number" id="research"></td>
+            </tr>
+
+            <tr>
+                <td>Delivery & Communication (20%)</td>
+                <td><input type="number" id="delivery"></td>
+            </tr>
+
+            <tr>
+                <td>Methodology Correctness (20%)</td>
+                <td><input type="number" id="method"></td>
+            </tr>
+
+            <tr>
+                <td>Technical Execution (15%)</td>
+                <td><input type="number" id="tech"></td>
+            </tr>
+        </table>
+
+        <br>
+
+        <button onclick="calculateScore()">Calculate Score</button>
+        <button onclick="saveScore()">Save Score</button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+    BCA122 Digital Techniques Project Presentation © 2026
+</footer>
+
+<script>
+function openTab(tabId){
+
+    let contents = document.querySelectorAll('.tab-content');
+    let buttons = document.querySelectorAll('.tab-btn');
+
+    contents.forEach(content => {
+        content.classList.remove('active');
+    });
+
+    buttons.forEach(button => {
+        button.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+
+    event.currentTarget.classList.add('active');
+}
+const PASSWORD = "bca122"; // change this password
+
+function checkPassword(){
+    let input = document.getElementById("passwordInput").value;
+
+    if(input === PASSWORD){
+        document.getElementById("scoreForm").style.display = "block";
+        document.getElementById("loginBox").style.display = "none";
+    } else {
+        document.getElementById("error").innerText = "Incorrect password!";
+    }
+}
+
+function calculateScore(){
+
+    let design = document.getElementById("design").value * 0.25;
+    let research = document.getElementById("research").value * 0.20;
+    let delivery = document.getElementById("delivery").value * 0.20;
+    let method = document.getElementById("method").value * 0.20;
+    let tech = document.getElementById("tech").value * 0.15;
+
+    let total = design + research + delivery + method + tech;
+
+    document.getElementById("result").innerText = 
+        "Total Score: " + total.toFixed(2);
+}
+
+function saveScore(){
+
+    let scoreData = {
+        design: document.getElementById("design").value,
+        research: document.getElementById("research").value,
+        delivery: document.getElementById("delivery").value,
+        method: document.getElementById("method").value,
+        tech: document.getElementById("tech").value
+    };
+
+    localStorage.setItem("panelScore", JSON.stringify(scoreData));
+
+    alert("Score Saved Successfully!");
+}
+</script>
+
+</body>
+</html>
